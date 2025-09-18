@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secret Roast — Neon Animated Brand Prototype</title>
+  <meta name="description" content="Secret Roast — animated, neon-forward brand landing page. Fast, editorial, image-focused with justified copy blocks and clean containment." />
+  <style>
+    /* --------------------
+       Neon + Dark Editorial Theme
+       Single-file prototype (HTML/CSS/JS)
+       Focus: stronger neon, clean contained images, justified copy, accessible motion
+       -------------------- */
+    :root{
+      --bg:#05060a;
+      --card:#07101a;
+      --muted:#9aa3b2;
+      --neon-cyan:#00fff0;
+      --neon-pink:#ff2d95;
+      --accent-grad:linear-gradient(90deg,var(--neon-cyan),var(--neon-pink));
+      --glass:rgba(255,255,255,0.03);
+      --radius:14px;
+      --max-width:1200px;
+      --container-h:320px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;background:radial-gradient(800px 400px at 10% 10%, rgba(0,255,240,0.05), transparent), radial-gradient(700px 300px at 90% 90%, rgba(255,45,149,0.04), transparent), var(--bg);color:#e6eef8;-webkit-font-smoothing:antialiased}
+    a{color:inherit}
+
+    .wrap{max-width:var(--max-width);margin:0 auto;padding:28px}
+    .container{background:transparent}
+
+    /* Header */
+    header{position:sticky;top:0;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));backdrop-filter:blur(6px);border-bottom:1px solid rgba(255,255,255,0.03);z-index:40}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit}
+    .brand .logo{width:52px;height:52px;border-radius:12px;background:var(--accent-grad);display:flex;align-items:center;justify-content:center;color:#03040a;font-weight:900;box-shadow:0 12px 40px rgba(0,255,240,0.12), 0 4px 12px rgba(255,45,149,0.08)}
+    .nav-links{display:flex;gap:18px;align-items:center}
+    .btn{display:inline-block;padding:10px 16px;border-radius:12px;background:var(--accent-grad);color:#03040a;text-decoration:none;font-weight:800;box-shadow:0 12px 36px rgba(0,255,240,0.10)}
+    .btn:hover{transform:translateY(-4px)}
+    .link{color:var(--muted);text-decoration:none;font-weight:700}
+
+    /* Hero layout */
+    .hero{display:grid;grid-template-columns:1fr 520px;gap:28px;align-items:center;padding:64px 0}
+    .hero-left{display:flex;flex-direction:column;gap:18px}
+    .eyebrow{font-size:12px;color:var(--neon-cyan);font-weight:800;letter-spacing:0.12em;text-transform:uppercase}
+    h1{font-size:44px;margin:0;line-height:1.02;color:#fff}
+    .neon-title{background:linear-gradient(90deg,var(--neon-cyan),var(--neon-pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+    p.lead{color:var(--muted);max-width:66ch;text-align:justify}
+    .cta-row{display:flex;gap:12px;align-items:center}
+
+    /* Hero image card — clean containment */
+    .hero-visual{border-radius:18px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,0.75);border:1px solid rgba(255,255,255,0.03);height:var(--container-h);display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));}
+    .hero-visual .imgwrap{width:100%;height:100%;display:block;object-fit:cover;position:relative}
+    .hero-visual img{width:100%;height:100%;object-fit:cover;display:block;vertical-align:middle}
+    /* Add inner frame to ensure clean image containment with consistent aspect */
+    .img-frame{padding:18px;background:linear-gradient(180deg, rgba(255,255,255,0.005), rgba(255,255,255,0.002));height:100%;display:flex;align-items:center;justify-content:center}
+    /*new*/
+    #animated{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: #151f28;
+  --clr: #005cbf;
+}
+    .card {
+  position: relative;
+  width: 300px;
+  height: 350px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: 0.5s;
+  transition-delay: 0.5s;
+}
+
+.card:hover {
+  width: 900px;
+  transition-delay: 0.5s;
+}
+
+.card .circle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card .circle::before {
+  content: "";
+  position: absolute;
+  top: 30;
+  left: 2;
+  right: 2;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  background: #191919;
+  border: 8px solid var(--clr);
+  transition: 0.5s, background 0.5s;
+  transition-delay: 0.75s, 1s;
+  filter: drop-shadow(0 0 10px var(--clr)) drop-shadow(0 0 60px var(--clr));
+}
+
+.card:hover .circle::before {
+  transition-delay: 0.5s;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  background: var(--clr);
+}
+
+.card .circle .logo {
+  position: relative;
+  width: 250px;
+  transition: 0.5s;
+  transition-delay: 0.5s;
+}
+
+.card:hover .circle .logo {
+  transform: scale(0);
+  transition-delay: 0s;
+}
+
+.card .product_img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0) rotate(315deg);
+  height: 300px;
+  transition: 0.5s ease-in-out;
+}
+
+.card:hover .product_img {
+  transition-delay: 0.75s;
+  top: 40%;
+  left: 75%;
+  height: 530px;
+  transform: translate(-50%, -50%) scale(1) rotate(15deg);
+}
+
+.card .content {
+  position: absolute;
+  width: 50%;
+  left: 20%;
+  padding: 20px 20px 20px 20px;
+  opacity: 0;
+  transition: 0.5s;
+  visibility: hidden;
+}
+
+.card:hover .content {
+  transition-delay: 0.75s;
+  opacity: 1;
+  visibility: visible;
+  left: 20px;
+}
+
+.card .content h2 {
+  color: #fff;
+  text-transform: uppercase;
+  font-size: 2.5em;
+  line-height: 1em;
+}
+
+.card .content p {
+  color: #fff;
+}
+
+.card .content a {
+  position: relative;
+  color: #fff;
+  background: #d52b1e;
+  padding: 10px 20px;
+  border-radius: 10px;
+  display: inline-block;
+  text-decoration: none;
+  font-weight: 600;
+  margin-top: 10px;
+}
+    /*new*/
+    /* justified captions */
+    .caption{font-size:13px;color:var(--muted);text-align:justify;margin-top:10px}
+
+    /* Features grid */
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+    .feature{background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));padding:20px;border-radius:12px;box-shadow:0 16px 40px rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.02)}
+    .feature h3{margin:0 0 8px 0;color:#fff}
+    .feature p{margin:0;color:var(--muted);font-size:14px;text-align:justify}
+
+    /* Products gallery — tighter containment and uniform image crop */
+    .products{margin-top:36px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .product{border-radius:12px;overflow:hidden;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));box-shadow:0 18px 46px rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.02);transition:transform .18s ease}
+    .product:hover{transform:translateY(-10px)}
+    .product .imgwrap{height:220px;display:block;overflow:hidden;background:#0b0d10}
+    .product img{width:100%;height:100%;object-fit:cover;display:block}
+    .product .meta{padding:14px}
+    .product .meta .title{font-weight:800;color:#fff}
+    .product .meta .desc{color:var(--muted);font-size:13px;text-align:justify}
+
+    /* Neon steam — stronger layered glow & subtle noise */
+    .steam-wrap{display:flex;justify-content:center;margin-top:26px}
+    .steam svg{width:160px;height:200px}
+    .steam .s{opacity:0.98;filter:drop-shadow(0 12px 48px rgba(0,255,240,0.14));stroke-width:2.4;stroke-linecap:round;animation:rise 2.6s ease-in-out infinite}
+    .steam .s.s2{animation-delay:0.5s;filter:drop-shadow(0 14px 52px rgba(255,45,149,0.12))}
+    @keyframes rise{0%{transform:translateY(10px) scale(1);opacity:0.5}50%{transform:translateY(-22px) scale(1.04);opacity:1}100%{transform:translateY(10px) scale(1);opacity:0.5}}
+
+    /* reveal */
+    .reveal{opacity:0;transform:translateY(14px);transition:all .8s cubic-bezier(.2,.9,.3,1)}
+    .reveal.show{opacity:1;transform:none}
+
+
+    /*new*/
+  /*.ha{
+  margin:0;
+  padding:0;
+  background:#f2f2f2;
+  font-family: 'Acme';
+}*/
+
+.cont{
+  max-width:1000px;
+  margin:100px auto;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-around;
+}
+
+.card1{
+  position:relative;
+  margin:20px 0;
+  width:300px;
+  height:400px;
+  background: #fff;
+  transform-style:preserve-3d;
+  transform:perspective(2000px);
+  transition:1s;
+  box-shadow:inset 100px 0 50px rgba(0,0,0,0.5);
+}
+
+.card1:hover{
+  z-index:1111;
+  transform:perspective(2000px) rotate(-10deg);
+  box-shadow:inset 20px 0 50px rgba(0,0,0,0.5);
+}
+
+.card1 .img-container{
+  position:relative;
+  width:100%;
+  height:100%;
+  border:1px solid #000;
+  box-sizing:border-box;
+  transform-origin:left;
+  z-index:1;
+  transition:1s;
+}
+
+.card1 .img-container img{
+  position:absolute;
+  left:0;
+  top:0;
+  height:100%;
+  width:100%;
+  object-fit:cover;
+}
+
+.card1:hover .img-container{
+  transform:rotateY(-135deg);
+}
+
+.card1 .card1-details{
+  position:absolute;
+  left:0;
+  top:0;
+  box-sizing:border-box;
+  padding:20px;
+  color:#000;
+}
+
+ .card1 .card1-details h2{
+  margin:0;
+  padding:0.5em 0;
+  text-transform:uppercase;
+  font-size:2em;
+  color:#ed363a;
+}
+
+.card1 .card1-details p{
+  margin:0;
+  padding:0;
+  line-height:25px;
+  font-size:1.1em;
+}
+    /* contact */
+    .contact{margin-top:44px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));padding:22px;border-radius:12px;border:1px solid rgba(255,255,255,0.02)}
+    label{display:block;font-size:13px;margin-bottom:6px;color:var(--muted)}
+    input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:#e6eef8;font-size:14px}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .submit{display:inline-block;padding:10px 14px;border-radius:10px;background:var(--accent-grad);color:#020408;border:none;font-weight:900;cursor:pointer}
+
+    footer{margin-top:40px;padding:18px 0;color:var(--muted);font-size:13px;text-align:center}
+
+    /* small neon micro-animations */
+    .pulse{box-shadow:0 8px 40px rgba(0,255,240,0.06);animation:pulse 3s ease-in-out infinite}
+    @keyframes pulse{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+
+    /* accessibility */
+    @media (prefers-reduced-motion: reduce){
+      *{animation:none!important;transition:none!important}
+    }
+
+    /* responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;gap:20px}
+      .hero-visual{height:var(--container-h)}
+      .features{grid-template-columns:1fr}
+      .grid{grid-template-columns:1fr}
+      .form-row{grid-template-columns:1fr}
+      h1{font-size:28px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#hero">
+        <div class="logo">Roast</div>
+        <div>
+          <div style="font-weight:900">Secret Roast</div>
+          <div style="font-size:12px;color:var(--muted)">Your Morning's Best-Kept Secret</div>
+        </div>
+      </a>
+
+      <div class="nav-links">
+        <a class="link" href="https://www.amazon.com/stores/SecretRoast/page/5A41FD41-85ED-40E6-88AB-ED7670BDF210" target="_blank" rel="noreferrer">Amazon</a>
+        <a class="link" href="https://drive.google.com/file/d/1cODNbK8jimbxMSHUpjI_UO40Ec1iNbgu/view?usp=sharing" target="_blank" rel="noreferrer">Packaging</a>
+        <a class="btn pulse" href="#contact">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap container">
+    <section id="hero" class="hero">
+      <div class="hero-left">
+        <!-- <div class="eyebrow">Neon • Motion • Editorial</div> -->
+        <h1 class="neon-title">We make mornings better — one roast at a time.</h1>
+        <p class="lead">A design-forward brand site that prioritizes storytelling over transactions. The layout uses clean, contained imagery and fully justified copy blocks to create an editorial grid that feels premium and deliberate. Micro-interactions and layered neon lighting create depth without compromising performance.</p>
+
+        <div class="cta-row">
+          <a class="link" href="#about">Our Story</a>
+          <a class="btn" href="https://www.amazon.com/stores/SecretRoast/page/5A41FD41-85ED-40E6-88AB-ED7670BDF210" target="_blank">Shop on Amazon</a>
+        </div>
+
+        <div class="caption">Slogan: <strong>Your Morning’s Best-Kept Secret</strong></div>
+      </div>
+
+      <div class="hero-visual reveal">
+        <div class="img-frame">
+          <!-- clean contained image: replace with high-res 'clean' packaging photo (recommended: 1600x1200, center-crop) -->
+          <div class="imgwrap">
+            <img src="c.png" alt="Secret Roast - clean packaging" loading="lazy">
+          </div>
+        </div>
+      </div>
+      
+    </section>
+    <br><br>
+    <section id="animated">
+     <div class="card">
+    <div class="circle">
+      <img src="c.png" alt="Pepsi Logo" class="logo">
+    </div>
+    <img src="c.png" alt="Pepsi Can" class="product_img">
+    <div class="content">
+    <h2>Secret Roast</h2>
+    <p>Responsive images (srcset), lazy loading, and minimal JS to preserve speed while keeping motion crisp.</p>
+      <a href="#">Shop Now</a>
+    </div>
+  </div>
+  </section>
+    <section id="about" class="reveal">
+      <h2 style="margin-bottom:8px">Our Story</h2>
+      <p style="color:var(--muted);text-align:justify">Secret Roast began as a search for a daily coffee that felt like a discovery—subtle, refined, and intimate. Our packaging speaks in confident, minimal forms. This site style keeps images tightly contained in equal-sized frames and uses justified paragraphs to create tidy columns and a luxurious editorial rhythm.</p>
+
+      <div class="features" style="margin-top:18px">
+        <div class="feature">
+          <h3>Mobile-first performance</h3>
+          <p>Responsive images (srcset), lazy loading, and minimal JS to preserve speed while keeping motion crisp.</p>
+        </div>
+        <div class="feature">
+          <h3>Stunning neon accents</h3>
+          <p>Gradient-based neon with layered drop-shadows for a modern brand glow that reads across devices.</p>
+        </div>
+        <div class="feature">
+          <h3>Editorial containment</h3>
+          <p>Uniform image frames and justified copy deliver an organized, premium presentation that scales easily.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="products" class="products reveal">
+      <h2 style="margin-bottom:8px">Selected Roast & Packaging</h2>
+
+      <div class="grid">
+        <a class="product" href="https://drive.google.com/file/d/1cODNbK8jimbxMSHUpjI_UO40Ec1iNbgu/view?usp=sharing" target="_blank" rel="noreferrer">
+          <div class="imgwrap">
+            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Packaging 1" loading="lazy">
+          </div>
+          <div class="meta">
+            <div class="title">Signature Blend</div>
+            <div class="desc">Clean-lined packaging and a balanced roast profile.</div>
+          </div>
+        </a>
+
+        <a class="product" href="#" onclick="return false;">
+          <div class="imgwrap">
+            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Packaging 2" loading="lazy">
+          </div>
+          <div class="meta">
+            <div class="title">Small Batch</div>
+            <div class="desc">Limited runs to keep each batch special.</div>
+          </div>
+        </a>
+
+        <a class="product" href="#" onclick="return false;">
+          <div class="imgwrap">
+            <img src="c.png" alt="Packaging 3" loading="lazy">
+          </div>
+          <div class="meta">
+            <div class="title">Roasted for Balance</div>
+            <div class="desc">A roast profile built to enhance daily rituals.</div>
+          </div>
+        </a>
+      </div>
+        <div class="hero-visual reveal">
+        <div class="img-frame">
+          <!-- clean contained image: replace with high-res 'clean' packaging photo (recommended: 1600x1200, center-crop) -->
+          <div class="imgwrap">
+            <img src="https://m.media-amazon.com/images/S/al-na-9d5791cf-3faf/7c59e399-16b9-4c7a-8572-7a4f70fe8b89._CR0%2C0%2C3000%2C600_SX1500_.png" width="580px" height="800px" alt="Secret Roast - clean packaging" loading="lazy">
+          </div>
+        </div>
+      </div>
+      <!-- <div class="steam-wrap">
+        <svg viewBox="0 0 160 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <g fill="none" stroke-linecap="round">
+            <path class="s s1" d="M44 72 C38 52 50 38 44 24" stroke="var(--neon-cyan)" />
+            <path class="s s2" d="M76 72 C70 52 82 38 76 24" stroke="var(--neon-pink)" />
+            <path class="s s3" d="M108 72 C102 52 114 38 108 24" stroke="rgba(255,255,255,0.06)" />
+          </g>
+        </svg>
+      </div> -->
+    </section>
+    <section class="ha">
+      <div class="cont">
+  <div class="card1">
+    <div class="img-container">
+      <img src="c.png" width="834px" height="855px" alt=""/>
+    </div>
+    <div class="card1-details">
+      <h2>Secret Roast</h2>
+      <p>Responsive images (srcset), lazy loading, and minimal JS to preserve speed while keeping motion crisp. </p>
+      <br><br>
+       <a href="#">Shop Now</a>
+    </div>
+  </div>
+   <div class="card1">
+    <div class="img-container">
+      <img src="c.png" alt=""/>
+    </div>
+    <div class="card1-details">
+      <h2>Secret Roast</h2>
+      <p>Responsive images (srcset), lazy loading, and minimal JS to preserve speed while keeping motion crisp.</p>
+       <br><br>
+       <a href="#">Shop Now</a>
+    </div>
+  </div>
+   <div class="card1">
+    <div class="img-container">
+      <img src="c.png" alt=""/>
+    </div>
+    <div class="card1-details">
+      <h2>Secret Roast</h2>
+      <p>Responsive images (srcset), lazy loading, and minimal JS to preserve speed while keeping motion crisp.</p>
+       <br><br>
+       <a href="#">Shop Now</a>
+    </div>
+  </div>
+   <!-- <div class="card1">
+    <div class="img-container">
+      <img src="http://santoshg.com/codepen/Dr_Strange.jpg" alt=""/>
+    </div>
+    <div class="card1-details">
+      <h2>Dr. Strange</h2>
+      <p>Doctor Stephen Strange is a fictional superhero appearing in American comic books published by Marvel Comics. Created by artist Steve Ditko and writer Stan Lee,[1] the character first appeared in Strange Tales #110 (cover-dated July 1963). Doctor Strange serves as the Sorcerer Supreme.</p>
+    </div>
+  </div>
+   <div class="card1">
+    <div class="img-container">
+      <img src="http://santoshg.com/codepen/captain_america.jpg" alt=""/>
+    </div>
+    <div class="card1-details">
+      <h2>Captain America</h2>
+      <p>Captain America is a fictional superhero appearing in American comic books published by Marvel Comics. Created by cartoonists Joe Simon and Jack Kirby, the character first appeared in Captain America Comics #1 (cover dated March 1941) from Timely Comics, a predecessor of Marvel Comics.</p>
+    </div>
+  </div>
+   <div class="card1">
+    <div class="img-container">
+      <img src="http://santoshg.com/codepen/black_widow.jpg" alt=""/>
+    </div>
+    <div class="card-details">
+      <h2>black widow</h2>
+      <p>Black Widow appears in a relaunched ongoing series by writer Nathan Edmondson and artist Phil Noto. The first issue debuted in January 2014. In October 2015, it was announced that Mark Waid and Chris Samnee would be launching a new Black Widow series for 2016 as part of Marvel's post-Secret Wars relaunch.</p>
+    </div>
+  </div> -->
+  </div>
+    </section>
+
+    <section id="cms" class="reveal" style="margin-top:32px">
+      <h3>Editable Content & Handover</h3>
+      <p style="color:var(--muted);text-align:justify">I’ll provide a compact JSON content file and simple instructions to plug it into Netlify CMS / Sanity or a lightweight custom editor. Images will be supplied as clean, center-cropped assets sized for the frames used above (recommended sizes included in handover).</p>
+    </section>
+
+    <section id="contact" class="contact reveal" style="margin-top:18px">
+      <h3>Contact</h3>
+      <form onsubmit="submitForm(event)" style="margin-top:12px">
+        <div class="form-row">
+          <div>
+            <label for="name">Your name</label>
+            <input id="name" name="name" required placeholder="Name">
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input id="email" type="email" name="email" required placeholder="you@company.com">
+          </div>
+        </div>
+        <div style="margin-top:10px">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4">I am interested in an animated, neon-forward brand site for Secret Roast.</textarea>
+        </div>
+        <div style="margin-top:12px;text-align:right">
+          <button class="submit" type="submit">Send</button>
+        </div>
+      </form>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Secret Roast — Your Morning's Best-Kept Secret
+    </footer>
+  </main>
+
+  <script>
+    // set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // intersection reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('show'); }});
+    },{threshold:0.12});
+    reveals.forEach(r => io.observe(r));
+
+    // form handler (prototype)
+    function submitForm(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value || 'Friend';
+      alert('Thanks ' + name + '! (Prototype) — I will deliver source files and CMS instructions on handover.');
+      e.target.reset();
+    }
+
+    // clean image containment advice (console helper)
+    console.log('Image guidance: use center-cropped images, recommended sizes: hero 1600x1200, product 1200x900. Use WebP for faster loads.');
+
+    // parallax micro-interaction on hero picture (subtle)
+    const heroVisual = document.querySelector('.hero-visual img');
+    if(heroVisual && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      window.addEventListener('mousemove', (e) => {
+        const rect = heroVisual.getBoundingClientRect();
+        const x = (e.clientX - rect.left - rect.width/2)/rect.width*8;
+        const y = (e.clientY - rect.top - rect.height/2)/rect.height*6;
+        heroVisual.style.transform = `translate3d(${x}px, ${y}px, 0) scale(1.02)`;
+      });
+      window.addEventListener('mouseleave', () => { heroVisual.style.transform = 'none'; });
+    }
+
+    // reduce motion handling
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      document.querySelectorAll('.s').forEach(el => el.style.animation = 'none');
+      document.querySelectorAll('*').forEach(el => el.style.transition = 'none');
+    }
+  </script>
+</body>
+</html>
